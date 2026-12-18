@@ -1,0 +1,17 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build outputs
+bin/
+obj/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated files
+build/
+dist/
