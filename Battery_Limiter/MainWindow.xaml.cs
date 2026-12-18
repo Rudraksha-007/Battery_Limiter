@@ -27,8 +27,27 @@ public sealed partial class MainWindow : Window
         SystemBackdrop = new MicaBackdrop();
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+        SetWindowIcon();
 
         LoadLimits();
+    }
+
+    private void SetWindowIcon()
+    {
+        string iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "BatteryLimiter.ico");
+        if (!File.Exists(iconPath))
+        {
+            return;
+        }
+
+        try
+        {
+            AppWindow.SetIcon(iconPath);
+        }
+        catch
+        {
+            // Keep the default window icon if the custom icon cannot be loaded.
+        }
     }
 
     private void RootGrid_Loaded(object sender, RoutedEventArgs e)
