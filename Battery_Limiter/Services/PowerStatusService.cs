@@ -54,6 +54,14 @@ public static class PowerStatusService
     }
 
 
+    public static int GetBatteryPercentage()
+    {
+        if (!GetSystemPowerStatus(out var status))
+            return -1;
 
+        if (status.BatteryLifePercent == 255)
+            return -1; // Percentage is unknown.
 
+        return status.BatteryLifePercent;
+    }
 }
