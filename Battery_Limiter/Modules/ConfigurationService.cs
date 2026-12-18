@@ -10,6 +10,7 @@ public static class ConfigurationService{
     static string configDir = Path.Combine(localAppData, "BatteryLimiter");
     static string configPath = Path.Combine(configDir, "config.json");
 
+
     public static void init()
     {
         if (!Directory.Exists(configDir))
@@ -26,7 +27,6 @@ public static class ConfigurationService{
             File.WriteAllText(configPath, config.ToJsonString());
         }
     }
-
     public static int fetchLimit(char t){
         if (!File.Exists(configPath))
         {
@@ -62,7 +62,6 @@ public static class ConfigurationService{
             return -2;
         }
     }
-
     public static int setLimit(char t, int limit){
         if (!File.Exists(configPath))
         {
@@ -85,5 +84,14 @@ public static class ConfigurationService{
         }
         File.WriteAllText(configPath, config.ToJsonString());
         return 0;
+    }
+
+    public static (int UpperLimit, int LowerLimit) load()
+    {
+        init();
+        int upperLimit = fetchLimit('u');
+        int lowerLimit = fetchLimit('l');
+        return (upperLimit, lowerLimit);
+
     }
 }

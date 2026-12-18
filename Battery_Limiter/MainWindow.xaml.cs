@@ -15,11 +15,14 @@ public sealed partial class MainWindow : Window
     private const int DefaultUpperLimit = 80;
     private const int DefaultLowerLimit = 20;
 
+    private readonly BatteryMonitorService _monitorService;
     private bool _isSyncingSliders;
 
-    public MainWindow()
+    public MainWindow(BatteryMonitorService monitorService)
     {
         InitializeComponent();
+
+        _monitorService = monitorService;
 
         SystemBackdrop = new MicaBackdrop();
         ExtendsContentIntoTitleBar = true;
@@ -133,9 +136,15 @@ public sealed partial class MainWindow : Window
             bool upperSaved = ConfigurationService.setLimit('u', upper) == 0;
             bool lowerSaved = ConfigurationService.setLimit('l', lower) == 0;
 
-            SaveStatusText.Text = upperSaved && lowerSaved
-                ? "Saved"
-                : "Couldn't save changes.";
+            if (upperSaved && lowerSaved)
+            {
+                SaveStatusText.Text = "Saved";
+                _monitorService.RequestReload();
+            }
+            else
+            {
+                SaveStatusText.Text = "Couldn't save changes.";
+            }
         }
         catch
         {
