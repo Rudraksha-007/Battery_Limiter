@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://battery-limiter.rudrakshadwivedi.workers.dev/battery.png" alt="Battery Limiter" width="110" />
+  <img src="https://battery-limiter.rudrakshadwivedi.workers.dev/battery.png" alt="Battery Limiter" width="210" />
   <br />
   Battery Limiter
 </h1>
