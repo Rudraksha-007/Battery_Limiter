@@ -14,7 +14,7 @@
 - Get notified when the battery is full or running low
 - Runs quietly in the system tray
 - Optionally starts with Windows
-- Self-contained installer — no separate runtimes required
+- Self-contained installer no separate runtime(s) required
 
 ## Install
 
