@@ -12,6 +12,7 @@
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <AutoIncludeCopyToPublishDirectoryItems>true</AutoIncludeCopyToPublishDirectoryItems>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -21,6 +22,20 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <!-- WinUI-generated XBF/PRI files are only marked CopyToOutputDirectory by the
+       Windows App SDK targets, so dotnet publish drops them. Include them explicitly. -->
+  <Target Name="IncludeWinUIXamlResourcesInPublish"
+          AfterTargets="ComputeResolvedFilesToPublishList"
+          BeforeTargets="CopyFilesToPublishDirectory">
+    <ItemGroup>
+      <_WinUIXamlResource Include="$(TargetDir)*.xbf" />
+      <_WinUIXamlResource Include="$(TargetDir)$(TargetName).pri" Condition="Exists('$(TargetDir)$(TargetName).pri')" />
+      <ResolvedFileToPublish Include="@(_WinUIXamlResource)"
+                             RelativePath="%(Filename)%(Extension)"
+                             CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup>
     <PackageReference Include="H.NotifyIcon.WinUI" Version="2.4.1" />

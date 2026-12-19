@@ -36,7 +36,7 @@ public class BatteryMonitorService
     public async Task RunAsync(CancellationToken token)
     {
         using var timer = new PeriodicTimer(
-            TimeSpan.FromSeconds(5));
+            TimeSpan.FromSeconds(3));
 
         CheckBattery();
 

@@ -75,6 +75,11 @@
                     </StackPanel>
                 </Border>
 
+                <CheckBox
+                    x:Name="AutostartCheckBox"
+                    Content="Start with Windows"
+                    Click="AutostartCheckBox_Click" />
+
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />

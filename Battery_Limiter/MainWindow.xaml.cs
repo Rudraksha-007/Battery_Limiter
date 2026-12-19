@@ -11,7 +11,7 @@ namespace Battery_Limiter;
 public sealed partial class MainWindow : Window
 {
     private const int WindowWidth = 540;
-    private const int WindowHeight = 380;
+    private const int WindowHeight = 420;
     private const int DefaultUpperLimit = 80;
     private const int DefaultLowerLimit = 20;
 
@@ -30,6 +30,7 @@ public sealed partial class MainWindow : Window
         SetWindowIcon();
 
         LoadLimits();
+        AutostartCheckBox.IsChecked = AutostartService.IsEnabled();
     }
 
     private void SetWindowIcon()
@@ -169,6 +170,20 @@ public sealed partial class MainWindow : Window
         {
             SaveStatusText.Text = "Couldn't save changes.";
         }
+    }
+
+    private void AutostartCheckBox_Click(object sender, RoutedEventArgs e)
+    {
+        bool enable = AutostartCheckBox.IsChecked == true;
+
+        if (!AutostartService.SetEnabled(enable))
+        {
+            AutostartCheckBox.IsChecked = !enable;
+            SaveStatusText.Text = "Couldn't update startup setting.";
+            return;
+        }
+
+        SaveStatusText.Text = enable ? "Startup enabled" : "Startup disabled";
     }
 
     private void UpdateLimitLabels()

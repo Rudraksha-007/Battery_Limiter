@@ -60,11 +60,30 @@ public partial class App : Application
         _window = new MainWindow(_monitorService);
         _window.Closed += MainWindow_Closed;
         InitializeTrayIcon();
-        _window.Activate();
+
+        AutostartService.EnsureCommandUpToDate();
+
+        if (!IsTrayLaunch())
+        {
+            _window.Activate();
+        }
 
         _monitorCancellation = new CancellationTokenSource();
         _monitorTask = Task.Run(
             () => _monitorService.RunAsync(_monitorCancellation.Token));
+    }
+
+    private static bool IsTrayLaunch()
+    {
+        foreach (string argument in Environment.GetCommandLineArgs())
+        {
+            if (string.Equals(argument, AutostartService.TrayArgument, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void InitializeTrayIcon()

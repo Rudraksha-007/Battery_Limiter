@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package
+      Name="Battery Limiter"
+      Manufacturer="Battery Limiter"
+      Version="$(Version)"
+      UpgradeCode="A1AA2968-0DF0-4628-93B6-6092871FF39A"
+      Scope="perMachine"
+      Language="1033"
+      Compressed="yes">
+    <MajorUpgrade
+        DowngradeErrorMessage="A newer version of [ProductName] is already installed."
+        AllowSameVersionUpgrades="yes" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(PublishDir)\Assets\BatteryLimiter.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UIRef Id="WixUI_ErrorProgressText" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Battery Limiter">
+        <Component Id="MainExecutable" Guid="*">
+          <File Id="BatteryLimiterExe"
+                Source="$(PublishDir)\Battery_Limiter.exe"
+                KeyPath="yes">
+            <Shortcut Id="StartMenuShortcut"
+                      Directory="ApplicationProgramsFolder"
+                      Name="Battery Limiter"
+                      Description="Set the battery charge range"
+                      WorkingDirectory="INSTALLFOLDER"
+                      Advertise="yes"
+                      Icon="AppIcon.ico" />
+            <Shortcut Id="DesktopShortcut"
+                      Directory="DesktopFolder"
+                      Name="Battery Limiter"
+                      Description="Set the battery charge range"
+                      WorkingDirectory="INSTALLFOLDER"
+                      Advertise="yes"
+                      Icon="AppIcon.ico" />
+          </File>
+          <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+          <RemoveFolder Id="RemoveProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Battery Limiter" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="ProductFeature" Title="Battery Limiter" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentGroupRef Id="PublishedFiles" />
+    </Feature>
+
+    <ComponentGroup Id="PublishedFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(PublishDir)\**">
+        <Exclude Files="$(PublishDir)\Battery_Limiter.exe" />
+        <Exclude Files="$(PublishDir)\**\*.pdb" />
+      </Files>
+    </ComponentGroup>
+  </Package>
+</Wix>
